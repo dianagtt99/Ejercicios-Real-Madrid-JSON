@@ -1,0 +1,6 @@
+[
+    { "nombre": "MBappé", "edad": 28, "ficha": 20000000 },
+    { "nombre": "Valverde", "edad": 35, "ficha": 15000000 },
+    { "nombre": "Carvajal", "edad": 40, "ficha": 10000000 },
+    { "nombre": "Vinicius", "edad": 42, "ficha": 8000000 }
+]

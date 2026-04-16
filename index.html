@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jugadores del Real Madrid</title>
+    <style>
+        div { border: 1px solid black; margin: 10px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Jugadores del Real Madrid</h1>
+    <div id="contenedor"></div>
+
+    <script>
+        fetch("jugadores.json")
+            .then(response => response.json())
+            .then(jugadores => {
+
+                for (let i = 0; i < jugadores.length; i++) {
+                    let jugador = jugadores[i];
+
+                    let nuevaTarjeta = document.createElement("div");
+
+                    let tituloJugador = document.createElement("h2");
+                    tituloJugador.textContent = jugador.nombre;
+
+                    let edad = document.createElement("p");
+                    edad.textContent = "Edad: " + jugador.edad;
+
+                    let ficha = document.createElement("p");
+                    ficha.textContent = "Ficha: " + jugador.ficha + " €";
+
+                    nuevaTarjeta.appendChild(tituloJugador);
+                    nuevaTarjeta.appendChild(edad);
+                    nuevaTarjeta.appendChild(ficha);
+
+                    document.getElementById("contenedor").appendChild(nuevaTarjeta);
+                }
+
+            });
+    </script>
+</body>
+</html>
